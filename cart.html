@@ -1,0 +1,170 @@
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #fdfdfd;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .cart-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .cart-list img {
+    width: 250px;
+    
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #fafafa;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  }
+  .cart-div{
+    display:flex;
+    justify-content:space-between;
+  }
+  .item-info button:nth-child(3) {
+  background-color: #3498db;
+  color: white;
+}
+#buy-now-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#buy-now-btn:hover {
+  background-color: #218838;
+}
+
+
+</style>
+<body>
+  <div class="cart-div">
+<h2>Your Cart</h2>
+
+<div class="navi" >
+  <a href="about.html">About Us |</a>
+  <a href="index.html">Home |</a>
+  <a href="myorders.html">My orders |</a>
+  <a href="cart.html">My Cart</a>
+</div>
+</div>
+<div id="cart-items" class="cart-list"></div>
+<div id="cart-summary" style="text-align: center; margin-top: 30px;">
+  <p id="total-price" style="font-size: 20px; font-weight: bold;"></p>
+  <button id="buy-now-btn">Buy Now</button>
+</div>
+
+</body>
+</html>
+
+<script>
+
+
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let cartContainer = document.getElementById('cart-items');
+
+  
+  
+//remove and add button
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    location.reload();
+  }
+
+  cart.forEach((item, index) => {
+    const itemBox = document.createElement('div');
+    itemBox.className = 'cart-item';
+
+    const img = document.createElement('img');
+    img.src = item.image;
+
+    const info = document.createElement('div');
+    info.className = 'item-info';
+
+    const price = document.createElement('span');
+    price.textContent = `₹${item.price || 'N/A'}`;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.onclick = () => removeFromCart(index);
+
+    const buynowbtn = document.createElement('button');
+    buynowbtn.textContent = 'Buy Now';
+    buynowbtn.onclick = () => window.location.href = 'myorders.html';
+
+    info.appendChild(price);
+    info.appendChild(removeBtn);
+    itemBox.appendChild(img);
+    itemBox.appendChild(info);
+    cartContainer.appendChild(itemBox);
+    info.appendChild(buynowbtn);
+  });
+ 
+ 
+  // Calculate total price
+  let total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+  document.getElementById('total-price').textContent = `Total: ₹${total}`;
+
+  // Buy Now button behavior
+  document.getElementById('buy-now-btn').onclick = () => {
+    window.location.href = 'myorders.html';
+    
+  };
+
+  //prev orders
+  document.getElementById('order-form').onsubmit = function(e) {
+  e.preventDefault();
+
+  const selected = JSON.parse(localStorage.getItem('selectedItem'));
+  const name = document.querySelector('input[type="text"]').value;
+  const address = document.querySelectorAll('input[type="text"]')[1].value;
+  const city = document.querySelectorAll('input[type="text"]')[2].value;
+  const payment = document.querySelector('select').value;
+
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+  const newOrder = {
+    item: selected,
+    name,
+    address,
+    city,
+    payment,
+    date: new Date().toLocaleString()
+  };
+
+  orders.push(newOrder);
+  localStorage.setItem('orders', JSON.stringify(orders));
+  localStorage.removeItem('cart');
+  localStorage.removeItem('selectedItem');
+
+  alert('Order placed successfully!');
+  window.location.href = 'success.html';
+};
+
+
+
+
+
+</script>
+
+
+

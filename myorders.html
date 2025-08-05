@@ -1,0 +1,127 @@
+<html>
+
+<head>
+      <title>My Orders</title>
+      <link rel="stylesheet" href="styles.css">
+    </head>
+    <style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 0;
+      }
+      
+      .container {
+        width: 90%;
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        border-radius: 10px;
+      }
+      
+      h1, h2 {
+        text-align: center;
+        color: #333;
+      }
+      
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      form input, form select {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      
+      form button {
+        padding: 12px;
+        background-color: #0078D7;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      
+      form button:hover {
+        background-color: #005fa3;
+      }
+      
+      #order-history div {
+        margin-bottom: 25px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 15px;
+      }
+      
+      #order-history img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 5px;
+      }
+    </style>
+    <body>
+      <div class="container">
+        <h1>Place Your Order</h1>
+        <form id="order-form">
+          <input type="text" placeholder="Name" required>
+          <input type="text" placeholder="Address" required>
+          <input type="text" placeholder="City" required>
+          <select required>
+            <option value="">Select Payment</option>
+            <option value="Cash">Cash on delivery</option>
+            <option value="Card">Net banking</option>
+            <option value="Card">UPI payment</option>
+            
+          </select>
+          <button type="submit">Place Order</button>
+        </form>
+    
+        <hr>
+    
+        <h2>Previous Orders</h2>
+        <div id="order-history"></div>
+      </div>
+    </body>
+    </html>
+    
+  <script>
+    document.getElementById('order-form').onsubmit = function(e) {
+      e.preventDefault();
+      alert('Order placed successfully!');
+      localStorage.removeItem('cart'); // Now we clear the cart
+      window.location.href = 'success.html';
+      window.onload = function() {
+  const orders = JSON.parse(localStorage.getItem('orders')) || [];
+  const container = document.getElementById('order-history');
+
+  if (orders.length === 0) {
+    container.innerHTML = "<p>No previous orders found.</p>";
+    return;
+  }
+
+  orders.forEach(order => {
+    const box = document.createElement('div');
+    box.innerHTML = `
+      <img src="${order.item.image}" width="150">
+      <p><strong>Price:</strong> ₹${order.item.price}</p>
+      <p><strong>Name:</strong> ${order.name}</p>
+      <p><strong>Address:</strong> ${order.address}, ${order.city}</p>
+      <p><strong>Payment:</strong> ${order.payment}</p>
+      <p><em>Ordered on:</em> ${order.date}</p>
+      <hr>
+    `;
+    container.appendChild(box);
+  });
+};
+    }
+
+  </script>
+</body>
+</html>
